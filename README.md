@@ -38,6 +38,9 @@ Silicium-ACPI examples for similar Qualcomm SoCs; no Qualcomm DSDT text is
 copied. APIC is derived by a
 checked delta from the pinned Kona table; FACP is identical to Kona.
 
+`GARNET_GPU=1 ./uefi/setup.sh ...` adds the ACPI device of the GPU driver (`GRNT0710`, display interrupt).
+That image builds but has not been booted yet. Without it the ACPI tables equal G107.
+
 Output: `Mu-garnet.img` in the checkout. RAM boot only; do not flash. This
 firmware keeps emulated UEFI NV variables enabled and does not use Qualcomm
 VariableDxe. Wi-Fi additionally requires the corresponding Windows drivers and

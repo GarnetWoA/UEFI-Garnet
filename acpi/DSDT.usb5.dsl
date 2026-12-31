@@ -624,5 +624,24 @@ DefinitionBlock ("", "DSDT", 2, "QCOMM ", "SM8250 ", 0x00000003)
                 Return (Buffer (0x02) { 0x8D, 0x00 })
             }
         }
+
+// GPU begin (setup.sh keeps this device only with GARNET_GPU=1)
+// Own hardware ID, not GPU0: Qualcomm drivers must not bind to it.
+Device (GGPU)
+{
+    Name (_HID, "GRNT0710")
+    Name (_UID, Zero)
+    Name (_CCA, Zero)   // GPU DMA is not assumed coherent
+    Name (_STA, 0x0F)
+    Name (_CRS, ResourceTemplate ()
+    {
+        Memory32Fixed (ReadWrite, 0x03D00000, 0x00040000)   // GPU registers
+        Memory32Fixed (ReadWrite, 0x03D68000, 0x00037000)   // GMU, GPU clocks, SMMU vote
+        Memory32Fixed (ReadWrite, 0x03DA0000, 0x00040000)   // GPU SMMU
+        // Display line for VSync: GSIV 115 = GIC SPI 83. The driver does not use the GPU line.
+        Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive) { 115 }
+    })
+}
+// GPU end
     }
 }

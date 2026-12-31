@@ -30,9 +30,12 @@ mkdir -p "$acpi"
 cp "$here/acpi/"{DSDT.usb5.dsl,GTDT.dsl,PPTT.dsl,AcpiTables.inf} "$acpi/"
 (
   cd "$acpi"
+  if [[ ${GARNET_GPU:-} != 1 ]]; then sed -i '\|^// GPU begin|,\|^// GPU end|d' DSDT.usb5.dsl; fi
   iasl DSDT.usb5.dsl
   iasl GTDT.dsl
   iasl PPTT.dsl
 )
-(cd "$acpi" && sha256sum -c "$here/acpi/DSDT.usb5.sha256")
+dsdt=DSDT.usb5.sha256
+if [[ ${GARNET_GPU:-} == 1 ]]; then dsdt=DSDT.gpu.sha256; fi
+(cd "$acpi" && sha256sum -c "$here/acpi/$dsdt")
 python3 "$here/acpi/prepare-tables.py" "$dest/Silicium-ACPI" "$acpi"
