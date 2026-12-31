@@ -1,9 +1,12 @@
 # Garnet UEFI series
 
-The series carries the G107 recipe, the current verified image ([status](../docs/STATUS.md)). Base G98: clean Wi-Fi recipe plus open-source xHCI host (G89: DMA bounce, xHCI MMIO window fix) and hub enumeration fixes 0007–0020 (PR #1 + follow-ups, garnet HS PHY tune; `docs/informes/USB_HOST_UEFI.md`). On top of G98: 0021 (injected GIC routine no longer clobbers callee-saved registers; boot-tested on 23H2 only) and 0022 (`HYP Reserved` returned as RAM, +252 MiB); `Mu_Basecore/0021` releases the HS PHY when the ADSP leaves it non-driving (hub plugged after the menu was not detected); `Mu_Basecore/0022` skips SuperSpeed retries (USB 2.0-only port). Byte-for-byte reproduction from a fresh checkout was last checked on G80/G82. G81 GPU diagnostics are excluded. The patches target
+[GarnetWoA](https://github.com/GarnetWoA/GarnetWoA) · [Installation guide](https://github.com/GarnetWoA/GarnetWoA/blob/main/docs/INSTALL.md)
+
+The series carries the G107 recipe, the public RAM boot image ([status](https://github.com/GarnetWoA/GarnetWoA/blob/main/docs/STATUS.md)). Base G98: clean Wi-Fi recipe plus open-source xHCI host (G89: DMA bounce, xHCI MMIO window fix) and hub enumeration fixes 0007–0020 (PR #1 + follow-ups, garnet HS PHY tune; `docs/informes/USB_HOST_UEFI.md`). On top of G98: 0021 (injected GIC routine no longer clobbers callee-saved registers; boot-tested on 23H2 only) and 0022 (`HYP Reserved` returned as RAM, +252 MiB); `Mu_Basecore/0021` releases the HS PHY when the ADSP leaves it non-driving (hub plugged after the menu was not detected); `Mu_Basecore/0022` skips SuperSpeed retries (USB 2.0-only port). Byte-for-byte reproduction from a fresh checkout was last checked on G80/G82. G81 GPU diagnostics are excluded. The patches target
 Mu-Silicium `6b3d90b79e191e08171bfedd3980234a7e49d340` and its recursively
 pinned submodules. See `CLASSIFICATION.md` for the live-tree inventory.
 
+Run the commands below from the root of the recursive GarnetWoA checkout.
 Develop in the live Mu tree. Before a public commit run `uefi/export.sh` and
 review the resulting changes. The live tree is DIAG-free, so the default
 `--diag none` requires a clean non-DIAG tree; `--diag g81` removes only the
@@ -47,3 +50,9 @@ boot image differed because build-time data and gzip metadata are not fixed.
 G80 used the Qualcomm (stock binary) XhciDxe (`708007cf…`); the Mu XhciDxe
 in this series applies from G89.
 Do not assume another build is identical without checking it.
+
+## License
+
+Original project code and documentation are available under the [MIT license](LICENSE).
+Keep the copyright and permission notices when redistributing copies or substantial portions.
+Upstream files and patches to them retain their original terms, including BSD-2-Clause-Patent where applicable. See the [firmware notices](https://github.com/GarnetWoA/GarnetWoA/blob/main/NOTICE.md#firmware-inputs). Vendor configuration fragments and external binaries are excluded from this grant.
